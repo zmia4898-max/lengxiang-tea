@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="冷香 · 冷泡乌龙茶礼盒。不用沸水，冷水轻浸，解锁清润鲜爽的茶本味。">
+  <title>冷香 · 冷泡乌龙茶礼盒</title>
+  <link rel="preconnect" href="https://miaoda.feishu.cn">
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ===== 基础变量 ===== */
+    :root {
+      --paper: #F4EFE4;
+      --paper-deep: #EBE3D2;
+      --card: #FAF6EC;
+      --ink: #1E2A22;
+      --ink-soft: #344338;
+      --muted: #687064;
+      --sage: #A9B8A0;
+      --sage-2: #DCE4D3;
+      --sage-3: #E9EEE2;
+      --forest: #1D2921;
+      --forest-2: #26362B;
+      --tea: #B37A2E;
+      --tea-deep: #8C5C20;
+      --tea-2: #D6A45C;
+      --gold: #E5C489;
+      --line: rgba(30, 42, 34, 0.14);
+      --line-light: rgba(255, 255, 255, 0.16);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --latin: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+      --container: 1240px;
+      --radius: 24px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      padding-bottom: 88px;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    ::selection { background: rgba(179, 122, 46, 0.25); }
+    :focus-visible { outline: 2px solid var(--tea); outline-offset: 3px; }
+    section[id] { scroll-margin-top: 82px; }
+    .container { width: min(calc(100% - 64px), var(--container)); margin-inline: auto; }
+    .section-pad { padding: 118px 0; }
+    .serif { font-family: var(--serif); }
+
+    /* ===== 入场动效 ===== */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+    .js .hero-copy .reveal { animation: riseIn 0.85s var(--ease) both; }
+    .js .hero-copy .reveal:nth-child(2) { animation-delay: 0.08s; }
+    .js .hero-copy .reveal:nth-child(3) { animation-delay: 0.16s; }
+    .js .hero-copy .reveal:nth-child(4) { animation-delay: 0.24s; }
+    .js .hero-copy .reveal:nth-child(5) { animation-delay: 0.3s; }
+    .js .hero-visual.reveal { animation: riseIn 1s 0.16s var(--ease) both; }
+
+    /* ===== 顶部导航 ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 76px;
+      background: rgba(244, 239, 228, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(30, 42, 34, 0.09);
+    }
+    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-mark { width: 38px; height: 38px; flex: none; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-text strong { font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: 0.16em; }
+    .brand-text small { margin-top: 6px; font-family: var(--latin); font-size: 9px; letter-spacing: 0.18em; color: var(--muted); white-space: nowrap; }
+    .main-nav { display: flex; align-items: center; gap: 34px; }
+    .main-nav a { position: relative; font-size: 14px; letter-spacing: 0.08em; color: var(--ink-soft); padding: 6px 0; transition: color 0.25s; }
+    .main-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 1px; height: 1px; background: var(--tea); transition: right 0.35s var(--ease); }
+    .main-nav a:hover { color: var(--tea-deep); }
+    .main-nav a:hover::after { right: 0; }
+    .header-cta {
+      display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
+      padding: 10px 19px; border: 1px solid rgba(30, 42, 34, 0.45); border-radius: 999px;
+      font-size: 13px; letter-spacing: 0.08em; transition: all 0.3s var(--ease);
+    }
+    .header-cta span { display: inline-block; transition: transform 0.3s var(--ease); }
+    .header-cta:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .header-cta:hover span { transform: translate(2px, 2px); }
+
+    /* ===== 通用字号 / 标签 ===== */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 14px; margin-bottom: 25px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.24em; color: var(--tea-deep); text-transform: uppercase;
+    }
+    .eyebrow .num { font-family: var(--latin); font-size: 16px; letter-spacing: 0.06em; color: var(--tea); }
+    .eyebrow .dash { width: 34px; height: 1px; background: currentColor; opacity: 0.6; }
+    .eyebrow.light { color: var(--gold); }
+    .eyebrow.light .num { color: var(--gold); }
+    .eyebrow.light .dash { background: var(--gold); }
+    .eyebrow .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .section-title { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.1vw, 56px); line-height: 1.32; letter-spacing: 0.01em; text-wrap: balance; }
+    .section-lead { margin: 0; font-size: 16px; line-height: 1.95; color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+      min-height: 50px; padding: 13px 25px; border-radius: 999px;
+      font-size: 14px; font-weight: 500; letter-spacing: 0.08em; white-space: nowrap;
+      transition: transform 0.3s var(--ease), background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .btn svg { width: 16px; height: 16px; flex: none; transition: transform 0.3s var(--ease); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark { background: var(--ink); color: #F7F2E7; border: 1px solid var(--ink); box-shadow: 0 12px 28px rgba(30, 42, 34, 0.16); }
+    .btn-dark:hover { background: var(--tea-deep); border-color: var(--tea-deep); }
+    .btn-dark:hover svg { transform: translateY(3px); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid rgba(30, 42, 34, 0.3); }
+    .btn-ghost:hover { background: rgba(30, 42, 34, 0.06); border-color: rgba(30, 42, 34, 0.55); }
+    .btn-ghost:hover svg { transform: translateY(3px); }
+    .btn-light { background: var(--gold); color: var(--forest); border: 1px solid var(--gold); }
+    .btn-light:hover { background: #F0D49E; border-color: #F0D49E; }
+    .btn-light:hover svg { transform: translateY(-3px); }
+
+    /* ===== 首屏 ===== */
+    .hero { position: relative; padding: 56px 0 88px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; z-index: 0; width: 720px; height: 720px; border-radius: 50%;
+      right: -190px; top: -180px;
+      background: radial-gradient(circle, rgba(169, 184, 160, 0.34) 0%, rgba(169, 184, 160, 0) 68%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: 0; width: 460px; height: 460px; border-radius: 50%;
+      left: -240px; bottom: -220px; border: 1px solid rgba(179, 122, 46, 0.16);
+      pointer-events: none;
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr); gap: 64px; align-items: center; }
+    .hero-copy { padding: 26px 0 18px; }
+    .hero-eyebrow { margin-bottom: 28px; }
+    .hero-title { margin: 0 0 29px; font-family: var(--serif); font-weight: 600; font-size: clamp(46px, 4.45vw, 68px); line-height: 1.28; letter-spacing: 0.005em; }
+    .hero-title-line { display: block; }
+    .hero-title-accent { color: var(--tea-deep); font-weight: 500; letter-spacing: 0.03em; position: relative; width: fit-content; max-width: 100%; }
+    .hero-title-accent::after { content: ""; display: block; width: 74px; height: 3px; margin-top: 20px; border-radius: 999px; background: linear-gradient(90deg, var(--tea), rgba(179, 122, 46, 0)); }
+    .hero-lead { margin: 0 0 36px; max-width: 34em; font-size: 16.5px; line-height: 2; color: var(--ink-soft); font-weight: 400; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-bottom: 46px; }
+    .hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 470px; border-top: 1px solid var(--line); }
+    .hero-meta-item { display: flex; flex-direction: column; gap: 7px; padding: 17px 16px 0 0; }
+    .hero-meta-item + .hero-meta-item { padding-left: 18px; border-left: 1px solid var(--line); }
+    .meta-no { font-family: var(--latin); font-size: 15px; line-height: 1; color: var(--tea); letter-spacing: 0.08em; }
+    .meta-label { font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; color: var(--ink); }
+    .hero-visual { position: relative; padding: 20px 12px 26px 8px; }
+    .hero-branch { position: absolute; z-index: 0; width: 186px; height: auto; left: -66px; bottom: 22px; color: var(--sage); opacity: 0.55; pointer-events: none; transform: rotate(-8deg); }
+    .hero-photo {
+      position: relative; z-index: 1; margin: 0; overflow: hidden; aspect-ratio: 1.31 / 1;
+      border-radius: 18px 18px 128px 18px; background: var(--paper-deep);
+      box-shadow: 0 34px 80px rgba(38, 48, 37, 0.2), 0 6px 18px rgba(38, 48, 37, 0.08);
+    }
+    .hero-photo::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(255, 255, 255, 0.36); border-radius: 10px 10px 116px 10px; pointer-events: none; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 54% center; transform: scale(1.015); }
+    .hero-photo-tag {
+      position: absolute; z-index: 2; left: 28px; bottom: 26px; padding: 8px 14px;
+      border-radius: 999px; background: rgba(29, 41, 33, 0.72); color: #F5EFE3;
+      font-size: 11.5px; letter-spacing: 0.12em; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .hero-seal {
+      position: absolute; z-index: 3; left: -27px; bottom: -10px; width: 132px; height: 132px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--forest); color: #F4EBD9; text-align: center;
+      border: 1px solid rgba(229, 196, 137, 0.55); box-shadow: 0 18px 38px rgba(29, 41, 33, 0.26);
+      transform: rotate(-8deg);
+    }
+    .hero-seal::before { content: ""; position: absolute; inset: 7px; border: 1px dashed rgba(229, 196, 137, 0.42); border-radius: 50%; }
+    .hero-seal small { font-family: var(--latin); font-size: 10px; letter-spacing: 0.2em; color: var(--gold); }
+    .hero-seal strong { font-family: var(--serif); font-size: 30px; font-weight: 600; letter-spacing: 0.12em; line-height: 1.25; margin: 2px 0 3px 0.12em; }
+    .hero-side-note {
+      position: absolute; z-index: 3; right: -25px; top: 46px; writing-mode: vertical-rl;
+      font-family: var(--serif); font-size: 13px; letter-spacing: 0.34em; color: var(--muted);
+      padding: 10px 0 0 0;
+    }
+    .hero-side-note::before { content: ""; display: inline-block; width: 1px; height: 34px; background: var(--tea); opacity: 0.6; margin-bottom: 12px; }
+    .hero-side-note { display: flex; align-items: center; gap: 12px; }
+
+    /* ===== 跑马灯饰带 ===== */
+    .ticker { background: var(--forest); color: #EDE6D6; overflow: hidden; padding: 17px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .ticker-track { display: flex; width: max-content; animation: ticker 34s linear infinite; }
+    .ticker-group { display: flex; align-items: center; flex-shrink: 0; }
+    .ticker span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--serif); font-size: 15px; letter-spacing: 0.2em; white-space: nowrap; }
+    .ticker span::after { content: "✦"; font-size: 10px; color: var(--gold); letter-spacing: 0; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    /* ===== 深色章节：冷泡之味 ===== */
+    .flavor { position: relative; overflow: hidden; background: var(--forest); color: #F3EDDF; }
+    .flavor::before { content: ""; position: absolute; width: 660px; height: 660px; border-radius: 50%; right: -260px; top: -210px; border: 1px solid rgba(229, 196, 137, 0.14); pointer-events: none; }
+    .flavor::after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; right: -140px; top: -90px; border: 1px solid rgba(229, 196, 137, 0.09); pointer-events: none; }
+    .flavor-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: 86px; align-items: center; }
+    .flavor-visual { position: relative; max-width: 460px; width: 100%; justify-self: end; padding: 0 0 36px 26px; }
+    .flavor-visual::before { content: ""; position: absolute; left: 0; top: 34px; width: 78%; height: 84%; border: 1px solid rgba(229, 196, 137, 0.34); border-radius: 220px 220px 16px 16px; pointer-events: none; }
+    .flavor-photo { position: relative; z-index: 1; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 220px 220px 16px 16px; background: #2B372E; box-shadow: 0 28px 68px rgba(0, 0, 0, 0.28); }
+    .flavor-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+    .flavor-caption {
+      position: absolute; z-index: 2; right: -28px; bottom: 2px; max-width: 265px; padding: 18px 21px 17px;
+      background: #F4EDDF; color: var(--ink); border-radius: 4px 16px 16px 16px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+    }
+    .flavor-caption::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--tea); border-radius: 16px 0 0 16px; }
+    .flavor-caption .caption-title { display: block; font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .flavor-caption .caption-sub { display: block; font-size: 12.5px; color: var(--muted); letter-spacing: 0.06em; line-height: 1.7; }
+    .flavor-copy .section-title { color: #F6F0E3; margin-bottom: 26px; }
+    .flavor-lead { margin: 0 0 36px; font-size: 16.5px; line-height: 2; color: rgba(243, 237, 223, 0.79); max-width: 38em; }
+    .flavor-notes { border-top: 1px solid var(--line-light); margin-bottom: 34px; }
+    .flavor-note { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; align-items: start; padding: 22px 0 21px; border-bottom: 1px solid var(--line-light); }
+    .flavor-note .note-index { font-family: var(--latin); font-size: 19px; line-height: 1.5; color: var(--gold); letter-spacing: 0.06em; }
+    .flavor-note h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: 0.06em; color: #F7F1E5; }
+    .flavor-note p { margin: 0; font-size: 14.5px; line-height: 1.85; color: rgba(243, 237, 223, 0.67); }
+    .flavor-quote { display: flex; align-items: flex-start; gap: 13px; font-family: var(--serif); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.65; letter-spacing: 0.03em; color: var(--gold); }
+    .flavor-quote::before { content: "“"; font-family: var(--latin); font-size: 42px; line-height: 0.95; color: rgba(229, 196, 137, 0.52); }
+    .swatch-row { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+    .swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.16); }
+    .swatch.s1 { background: #F1D79C; } .swatch.s2 { background: #DCAA58; } .swatch.s3 { background: #B67B2E; } .swatch.s4 { background: #77501D; }
+    .swatch-label { margin-left: 5px; font-size: 12px; letter-spacing: 0.1em; color: rgba(243, 237, 223, 0.55); }
+
+    /* ===== 六重讲究 ===== */
+    .details { position: relative; overflow: hidden; }
+    .details::before { content: "OOLONG"; position: absolute; top: 32px; right: -26px; font-family: var(--latin); font-size: clamp(100px, 17vw, 240px); line-height: 1; letter-spacing: 0.02em; color: rgba(30, 42, 34, 0.035); pointer-events: none; user-select: none; white-space: nowrap; }
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 50px; margin-bottom: 54px; }
+    .section-header .section-lead { max-width: 36em; padding-bottom: 7px; }
+    .section-header.center { display: block; text-align: center; max-width: 760px; margin-inline: auto; margin-bottom: 54px; }
+    .section-header.center .eyebrow { justify-content: center; }
+    .section-header.center .section-lead { max-width: 38em; margin: 20px auto 0; }
+    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+    .b-card {
+      position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 288px; padding: 32px 34px 32px;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.35s;
+    }
+    .b-card:hover { transform: translateY(-4px); box-shadow: 0 24px 54px rgba(34, 46, 35, 0.09); border-color: rgba(30, 42, 34, 0.22); }
+    .span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; } .span-4 { grid-column: span 4; } .span-12 { grid-column: span 12; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 38px; }
+    .card-num { font-family: var(--latin); font-size: 19px; letter-spacing: 0.08em; color: var(--tea); line-height: 1; }
+    .card-en { font-family: var(--latin); font-size: 11px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+    .b-card h3 { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(23px, 2.15vw, 31px); font-weight: 600; line-height: 1.4; letter-spacing: 0.02em; }
+    .b-card p { margin: 0; max-width: 56ch; font-size: 14.5px; line-height: 1.95; color: var(--muted); }
+    .b-card.wide-copy h3 { font-size: clamp(28px, 2.75vw, 38px); max-width: 16em; }
+    .b-card.wide-copy p { max-width: 39em; font-size: 15.5px; }
+    .b-card.wide-copy { background: linear-gradient(135deg, #FAF6EC 0%, #F3ECDD 100%); }
+    .b-card.wide-copy::after { content: ""; position: absolute; right: -80px; bottom: -120px; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba(179, 122, 46, 0.18); pointer-events: none; }
+    .b-card.wide-copy::before { content: ""; position: absolute; right: 30px; bottom: -70px; width: 230px; height: 230px; border-radius: 50%; border: 1px solid rgba(179, 122, 46, 0.12); pointer-events: none; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: auto; padding-top: 26px; position: relative; z-index: 1; }
+    .card-tags span { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(179, 122, 46, 0.28); font-size: 12.5px; letter-spacing: 0.07em; color: var(--tea-deep); background: rgba(255, 255, 255, 0.3); }
+    .card-tags span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--tea); }
+    .b-card.sage-card { background: var(--sage-2); border-color: rgba(68, 90, 67, 0.12); }
+    .b-card.sage-card .card-num, .b-card.sage-card .card-en { color: #52664F; }
+    .b-card.sage-card p { color: #4F6050; }
+    .b-card.sage-card::before { content: "一泡一袋"; position: absolute; right: -8px; bottom: -25px; font-family: var(--serif); font-size: 86px; font-weight: 700; line-height: 1; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.28); white-space: nowrap; pointer-events: none; }
+    .card-icon { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--sage-3); color: var(--forest); flex: none; }
+    .card-icon svg { width: 23px; height: 23px; }
+    .b-card.warm-card { background: #F0E6D4; }
+    .b-card.warm-card .card-icon { background: rgba(179, 122, 46, 0.14); color: var(--tea-deep); }
+    .b-card.plain-card .card-icon { background: #ECEFE4; }
+    .b-card.plain-card:nth-of-type(5) .card-icon { background: #EEEAE0; }
+    .b-card .card-bottom-line { margin-top: auto; padding-top: 24px; display: flex; align-items: center; gap: 10px; font-family: var(--latin); font-size: 14px; letter-spacing: 0.12em; color: rgba(30, 42, 34, 0.42); }
+    .b-card .card-bottom-line::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    .b-card.pure-card { min-height: 230px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; padding: 36px 42px; background: var(--forest-2); border-color: rgba(255, 255, 255, 0.08); color: #F4EDDF; }
+    .b-card.pure-card:hover { border-color: rgba(229, 196, 137, 0.3); }
+    .b-card.pure-card .card-num { color: var(--gold); }
+    .b-card.pure-card .card-en { color: rgba(244, 237, 223, 0.55); }
+    .b-card.pure-card h3 { color: #F7F1E4; margin-bottom: 12px; }
+    .b-card.pure-card p { color: rgba(244, 237, 223, 0.7); max-width: 44em; }
+    .pure-visual { position: relative; width: 118px; height: 118px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(229, 196, 137, 0.5); color: var(--gold); margin-right: 24px; }
+    .pure-visual::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1px dashed rgba(229, 196, 137, 0.35); }
+    .pure-visual strong { font-family: var(--serif); font-size: 30px; font-weight: 500; letter-spacing: 0.14em; line-height: 1.2; margin-left: 0.14em; }
+    .pure-visual small { margin-top: 7px; font-size: 10.5px; letter-spacing: 0.16em; color: rgba(244, 237, 223, 0.62); }
+
+    /* ===== 冷泡三步 ===== */
+    .steps { position: relative; background: var(--sage-3); overflow: hidden; }
+    .steps::before { content: ""; position: absolute; left: -110px; bottom: -180px; width: 460px; height: 460px; border-radius: 50%; border: 1px solid rgba(82, 102, 79, 0.14); pointer-events: none; }
+    .steps-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); gap: 76px; align-items: start; }
+    .steps-intro { position: sticky; top: 108px; }
+    .steps-intro .section-title { margin-bottom: 23px; }
+    .steps-intro .section-lead { max-width: 29em; margin-bottom: 30px; color: #566357; }
+    .steps-photo { position: relative; margin: 0; aspect-ratio: 1.52 / 1; overflow: hidden; border-radius: 14px 14px 96px 14px; background: #D8D4C4; box-shadow: 0 24px 52px rgba(50, 66, 50, 0.16); }
+    .steps-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
+    .steps-photo::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(255, 255, 255, 0.34); border-radius: 6px 6px 88px 6px; pointer-events: none; }
+    .steps-caption { position: absolute; left: 26px; right: 26px; bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 13px 16px; background: rgba(250, 246, 236, 0.9); border-radius: 12px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .steps-caption .badge { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--forest); color: var(--gold); font-size: 11px; letter-spacing: 0.12em; }
+    .steps-caption .caption-text { font-size: 13px; letter-spacing: 0.03em; color: var(--ink-soft); line-height: 1.6; }
+    .steps-list { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
+    .step { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr) 58px; align-items: center; gap: 22px; padding: 30px 28px; background: rgba(250, 246, 236, 0.72); border: 1px solid rgba(30, 42, 34, 0.11); border-radius: 22px; transition: transform 0.4s var(--ease), background 0.35s, box-shadow 0.4s; }
+    .step:hover { transform: translateX(6px); background: #FAF6EC; box-shadow: 0 18px 42px rgba(42, 58, 42, 0.09); }
+    .step-no { font-family: var(--latin); font-size: 58px; font-weight: 400; line-height: 1; color: rgba(179, 122, 46, 0.72); letter-spacing: -0.02em; }
+    .step-copy h3 { margin: 0 0 7px; font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: 0.04em; }
+    .step-copy p { margin: 0; font-size: 14.5px; line-height: 1.88; color: var(--muted); }
+    .step-icon { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--sage-2); color: #4E664F; transition: background 0.35s, color 0.35s; }
+    .step:hover .step-icon { background: var(--forest); color: var(--gold); }
+    .step-icon svg { width: 26px; height: 26px; }
+    .steps-tip { display: flex; align-items: flex-start; gap: 12px; margin-top: 18px; padding: 19px 22px; border-radius: 16px; background: rgba(255, 255, 255, 0.42); border: 1px dashed rgba(82, 102, 79, 0.32); font-size: 13.5px; line-height: 1.8; color: #526151; }
+    .steps-tip svg { width: 19px; height: 19px; flex: none; margin-top: 3px; color: var(--tea); }
+
+    /* ===== 饮用场景 ===== */
+    .moments { position: relative; }
+    .moments-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 52px; margin-bottom: 48px; }
+    .moments-head .section-lead { max-width: 33em; padding-bottom: 8px; }
+    .moments-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .moment { position: relative; min-height: 252px; display: flex; flex-direction: column; padding: 28px 28px 30px; background: rgba(250, 246, 236, 0.58); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: transform 0.4s var(--ease), background 0.35s, border-color 0.35s, box-shadow 0.4s; }
+    .moment::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--tea), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease); }
+    .moment:hover { transform: translateY(-5px); background: var(--card); border-color: rgba(179, 122, 46, 0.25); box-shadow: 0 20px 44px rgba(38, 50, 38, 0.08); }
+    .moment:hover::before { transform: scaleX(1); }
+    .moment-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+    .moment-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; background: var(--sage-3); color: #4B634D; transition: background 0.35s, color 0.35s; }
+    .moment:hover .moment-icon { background: var(--forest); color: var(--gold); }
+    .moment-icon svg { width: 25px; height: 25px; }
+    .moment-no { font-family: var(--latin); font-size: 17px; letter-spacing: 0.08em; color: rgba(30, 42, 34, 0.4); }
+    .moment h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: 0.04em; }
+    .moment p { margin: 0; font-size: 14.5px; line-height: 1.9; color: var(--muted); }
+
+    /* ===== 以茶为礼 ===== */
+    .gift { position: relative; overflow: hidden; background: var(--forest); color: #F3EDDF; }
+    .gift::before { content: ""; position: absolute; width: 820px; height: 820px; border-radius: 50%; left: -380px; top: -280px; background: radial-gradient(circle, rgba(229, 196, 137, 0.12), rgba(229, 196, 137, 0) 66%); pointer-events: none; }
+    .gift::after { content: "TEA GIFT"; position: absolute; right: -30px; bottom: -46px; font-family: var(--latin); font-size: clamp(100px, 16vw, 220px); line-height: 1; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.03); white-space: nowrap; pointer-events: none; user-select: none; }
+    .gift-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 92px; align-items: center; }
+    .gift-visual { position: relative; width: 100%; max-width: 450px; justify-self: center; padding: 20px 20px 20px 0; }
+    .gift-outline { position: absolute; z-index: 0; inset: 0 0 40px 40px; border: 1px solid rgba(229, 196, 137, 0.38); border-radius: 230px 230px 18px 18px; }
+    .gift-photo { position: relative; z-index: 1; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 230px 230px 18px 18px; background: #D8D4C4; box-shadow: 0 30px 66px rgba(0, 0, 0, 0.3); }
+    .gift-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .gift-ribbon { position: absolute; z-index: 2; right: -8px; top: 45%; writing-mode: vertical-rl; display: flex; align-items: center; gap: 12px; padding: 15px 9px; background: var(--gold); color: var(--forest); border-radius: 999px; font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18); }
+    .gift-ribbon::before { content: ""; width: 1px; height: 28px; background: rgba(29, 41, 33, 0.45); }
+    .gift-copy .section-title { color: #F6F0E3; margin-bottom: 24px; }
+    .gift-lead { margin: 0 0 30px; max-width: 35em; font-size: 16.5px; line-height: 2; color: rgba(243, 237, 223, 0.77); }
+    .occasion-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin-bottom: 34px; max-width: 500px; }
+    .occasion-item { display: flex; align-items: center; gap: 11px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.13); background: rgba(255, 255, 255, 0.035); font-family: var(--serif); font-size: 15px; letter-spacing: 0.08em; color: #EEE6D6; }
+    .occasion-item::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex: none; }
+    .gift-quote { margin: 0 0 34px; padding: 0 0 0 19px; border-left: 2px solid var(--gold); font-family: var(--serif); font-size: clamp(21px, 2.1vw, 28px); font-weight: 400; line-height: 1.6; letter-spacing: 0.04em; color: var(--gold); }
+
+    /* ===== 收尾 ===== */
+    .finale { position: relative; overflow: hidden; padding: 130px 0 124px; text-align: center; background: linear-gradient(180deg, var(--paper) 0%, #EFE7D7 100%); }
+    .finale::before { content: ""; position: absolute; left: 50%; top: 50%; width: 610px; height: 610px; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(179, 122, 46, 0.17); pointer-events: none; }
+    .finale::after { content: ""; position: absolute; left: 50%; top: 50%; width: 500px; height: 500px; transform: translate(-50%, -50%); border-radius: 50%; border: 1px dashed rgba(179, 122, 46, 0.14); pointer-events: none; }
+    .finale-inner { position: relative; z-index: 1; }
+    .finale-kicker { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 28px; font-size: 12px; letter-spacing: 0.24em; color: var(--tea-deep); }
+    .finale-kicker::before, .finale-kicker::after { content: ""; width: 28px; height: 1px; background: rgba(140, 92, 32, 0.5); }
+    .finale-title { margin: 0 auto 27px; max-width: 10em; font-family: var(--serif); font-size: clamp(48px, 7.2vw, 96px); font-weight: 600; line-height: 1.28; letter-spacing: 0.03em; text-wrap: balance; }
+    .finale-title span { display: block; color: var(--tea-deep); font-weight: 500; }
+    .finale-lead { margin: 0 auto 34px; max-width: 35em; font-size: 16.5px; line-height: 1.95; color: var(--ink-soft); }
+    .finale-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .finale-tags span { display: inline-flex; align-items: center; gap: 9px; padding: 9px 17px; border-radius: 999px; background: rgba(250, 246, 236, 0.7); border: 1px solid rgba(30, 42, 34, 0.14); font-family: var(--serif); font-size: 13.5px; letter-spacing: 0.06em; color: var(--ink-soft); }
+    .finale-tags span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--tea); flex: none; }
+
+    /* ===== 页脚 ===== */
+    .site-footer { background: var(--forest); color: rgba(243, 237, 223, 0.68); padding: 46px 0 36px; }
+    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; padding-bottom: 33px; border-bottom: 1px solid rgba(255, 255, 255, 0.11); }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand .brand-text strong { color: #F4EBD9; }
+    .footer-brand .brand-text small { color: rgba(243, 237, 223, 0.46); }
+    .footer-desc { margin: 16px 0 0; max-width: 29em; font-size: 13px; line-height: 1.9; color: rgba(243, 237, 223, 0.55); }
+    .footer-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 28px; padding-top: 5px; }
+    .footer-nav a { font-size: 13px; letter-spacing: 0.08em; color: rgba(243, 237, 223, 0.68); transition: color 0.25s; }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 25px; font-size: 12px; letter-spacing: 0.05em; color: rgba(243, 237, 223, 0.4); }
+    .footer-bottom .footer-edit-hint { display: inline-flex; align-items: center; gap: 8px; }
+    .footer-bottom .footer-edit-hint::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+    /* ===== 可编辑文字样式 ===== */
+    [data-edit] { border-radius: 4px; outline: none; transition: background-color 0.2s, box-shadow 0.2s; }
+    body:not(.view-mode) [data-edit] { cursor: text; }
+    body:not(.view-mode) [data-edit]:hover { background-color: rgba(179, 122, 46, 0.08); box-shadow: 0 0 0 1px rgba(179, 122, 46, 0.3); }
+    body:not(.view-mode) [data-edit]:focus { background-color: rgba(255, 252, 244, 0.82); color: var(--ink); box-shadow: 0 0 0 2px rgba(179, 122, 46, 0.72), 0 6px 18px rgba(30, 42, 34, 0.08); }
+    body:not(.view-mode) .flavor [data-edit]:hover,
+    body:not(.view-mode) .gift [data-edit]:hover { background-color: rgba(255, 255, 255, 0.09); box-shadow: 0 0 0 1px rgba(229, 196, 137, 0.42); }
+    body:not(.view-mode) .flavor [data-edit]:focus,
+    body:not(.view-mode) .gift [data-edit]:focus { background-color: rgba(255, 252, 244, 0.14); color: #FFF9ED; box-shadow: 0 0 0 2px rgba(229, 196, 137, 0.85); }
+    body:not(.view-mode) .hero-title[data-edit]:hover,
+    body:not(.view-mode) .section-title[data-edit]:hover,
+    body:not(.view-mode) .finale-title[data-edit]:hover { background-color: transparent; box-shadow: none; text-decoration: underline; text-decoration-color: rgba(179, 122, 46, 0.36); text-decoration-thickness: 1px; text-underline-offset: 10px; }
+    body:not(.view-mode) .hero-title[data-edit]:focus,
+    body:not(.view-mode) .section-title[data-edit]:focus,
+    body:not(.view-mode) .finale-title[data-edit]:focus { text-decoration: none; background-color: rgba(255, 252, 244, 0.55); box-shadow: 0 0 0 3px rgba(179, 122, 46, 0.34); padding-inline: 8px; margin-left: -8px; }
+    body:not(.view-mode) .flavor .section-title[data-edit]:focus,
+    body:not(.view-mode) .gift .section-title[data-edit]:focus { background-color: rgba(255, 252, 244, 0.12); color: #FFF9ED; }
+    body:not(.view-mode) .b-card.wide-copy h3[data-edit]:hover { text-decoration: none; }
+    body:not(.view-mode) .b-card h3[data-edit]:hover { text-decoration: underline; text-decoration-color: rgba(179, 122, 46, 0.36); text-decoration-thickness: 1px; text-underline-offset: 7px; }
+    body:not(.view-mode) .b-card h3[data-edit]:focus { text-decoration: none; }
+    *[contenteditable="false"] { cursor: inherit !important; }
+
+    /* ===== 底部编辑工具条 ===== */
+    .edit-dock {
+      position: fixed; z-index: 1000; left: 50%; bottom: 20px; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 20px; padding: 8px 9px 8px 20px;
+      background: rgba(27, 39, 31, 0.95); color: #F4EDDF; border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px; box-shadow: 0 18px 48px rgba(16, 25, 19, 0.3), 0 3px 10px rgba(16, 25, 19, 0.16);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      max-width: calc(100% - 28px);
+    }
+    .dock-status { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 12.5px; letter-spacing: 0.04em; color: rgba(244, 237, 223, 0.86); white-space: nowrap; }
+    .dock-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex: none; box-shadow: 0 0 0 4px rgba(229, 196, 137, 0.14); animation: pulse 2.2s ease-out infinite; }
+    body.view-mode .dock-dot { background: rgba(244, 237, 223, 0.45); box-shadow: none; animation: none; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(229, 196, 137, 0.38); } 70% { box-shadow: 0 0 0 7px rgba(229, 196, 137, 0); } 100% { box-shadow: 0 0 0 0 rgba(229, 196, 137, 0); } }
+    .dock-actions { display: flex; align-items: center; gap: 7px; flex: none; }
+    .dock-btn { border: 1px solid transparent; border-radius: 999px; min-height: 38px; padding: 8px 17px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; transition: all 0.25s var(--ease); white-space: nowrap; }
+    .dock-btn.ghost { background: transparent; color: rgba(244, 237, 223, 0.8); border-color: rgba(255, 255, 255, 0.18); }
+    .dock-btn.ghost:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.06); }
+    .dock-btn.ghost.confirm { background: rgba(179, 122, 46, 0.28); border-color: rgba(229, 196, 137, 0.55); color: var(--gold); }
+    .dock-btn.primary { background: var(--gold); color: var(--forest); }
+    .dock-btn.primary:hover { background: #F0D49E; transform: translateY(-1px); }
+    .dock-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .edit-toast {
+      position: fixed; z-index: 1001; left: 50%; bottom: 82px; transform: translate(-50%, 10px);
+      padding: 8px 16px; border-radius: 999px; background: #F8F2E5; color: var(--forest);
+      font-size: 12px; letter-spacing: 0.05em; box-shadow: 0 10px 28px rgba(20, 31, 23, 0.2);
+      opacity: 0; pointer-events: none; transition: opacity 0.28s, transform 0.28s var(--ease); white-space: nowrap;
+    }
+    .edit-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 1100px) {
+      .main-nav { gap: 22px; }
+      .hero-grid { gap: 40px; }
+      .flavor-grid { gap: 56px; }
+      .gift-grid { gap: 58px; }
+      .steps-grid { gap: 46px; }
+    }
+    @media (max-width: 960px) {
+      .container { width: min(calc(100% - 40px), var(--container)); }
+      .main-nav { display: none; }
+      .section-pad { padding: 86px 0; }
+      .hero { padding: 38px 0 70px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero-copy { padding: 10px 0 0; max-width: 680px; }
+      .hero-title { font-size: clamp(45px, 9vw, 72px); }
+      .hero-visual { max-width: 700px; margin-inline: auto; width: 100%; padding: 10px 22px 24px 18px; }
+      .hero-side-note { right: -6px; }
+      .hero-seal { left: -2px; bottom: -8px; width: 118px; height: 118px; }
+      .hero-seal strong { font-size: 26px; }
+      .section-header, .moments-head { display: block; }
+      .section-header .section-lead, .moments-head .section-lead { margin-top: 18px; padding-bottom: 0; }
+      .flavor-grid, .steps-grid, .gift-grid { grid-template-columns: 1fr; }
+      .flavor-visual { max-width: 430px; justify-self: center; margin-bottom: 16px; }
+      .flavor-copy { max-width: 680px; margin-inline: auto; }
+      .steps-intro { position: static; max-width: 680px; }
+      .steps-list { max-width: 720px; }
+      .gift-visual { max-width: 390px; margin-bottom: 18px; }
+      .gift-copy { max-width: 620px; }
+      .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .span-7, .span-5, .span-12 { grid-column: span 6; }
+      .span-4 { grid-column: span 6; }
+      .b-card { min-height: 250px; }
+      .moments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .finale { padding: 100px 0; }
+    }
+    @media (max-width: 680px) {
+      body { padding-bottom: 104px; }
+      .site-header { height: 66px; }
+      .container { width: calc(100% - 32px); }
+      .brand-mark { width: 34px; height: 34px; }
+      .brand-text strong { font-size: 19px; }
+      .brand-text small { font-size: 8px; }
+      .header-cta { padding: 8px 14px; font-size: 12px; gap: 6px; }
+      .section-pad { padding: 72px 0; }
+      .hero { padding: 28px 0 56px; }
+      .hero-title { font-size: clamp(40px, 12vw, 58px); line-height: 1.28; }
+      .hero-title-accent::after { margin-top: 15px; width: 54px; }
+      .hero-lead { font-size: 15.5px; line-height: 1.92; margin-bottom: 28px; }
+      .hero-actions { margin-bottom: 34px; gap: 10px; }
+      .btn { min-height: 47px; padding: 11px 20px; font-size: 13.5px; }
+      .hero-meta { max-width: none; }
+      .hero-meta-item { padding-right: 8px; }
+      .hero-meta-item + .hero-meta-item { padding-left: 12px; }
+      .meta-label { font-size: 13.5px; letter-spacing: 0.04em; }
+      .hero-visual { padding: 4px 4px 18px 4px; }
+      .hero-photo { aspect-ratio: 1.2 / 1; border-radius: 14px 14px 84px 14px; }
+      .hero-photo::after { inset: 9px; border-radius: 8px 8px 76px 8px; }
+      .hero-photo-tag { left: 16px; bottom: 18px; font-size: 10.5px; padding: 6px 11px; }
+      .hero-seal { left: 10px; bottom: -4px; width: 96px; height: 96px; }
+      .hero-seal strong { font-size: 21px; }
+      .hero-seal small { font-size: 8px; }
+      .hero-branch { width: 120px; left: -34px; bottom: 0; opacity: 0.4; }
+      .hero-side-note { display: none; }
+      .ticker { padding: 13px 0; }
+      .ticker span { font-size: 13px; gap: 18px; padding-right: 18px; }
+      .flavor-visual { padding: 0 0 34px 14px; max-width: 340px; }
+      .flavor-photo { border-radius: 170px 170px 14px 14px; }
+      .flavor-visual::before { border-radius: 170px 170px 14px 14px; top: 22px; }
+      .flavor-caption { right: -8px; bottom: 0; max-width: 235px; padding: 14px 16px; }
+      .flavor-caption .caption-title { font-size: 15px; }
+      .flavor-caption .caption-sub { font-size: 11.5px; }
+      .flavor-note { grid-template-columns: 38px minmax(0, 1fr); gap: 10px; padding: 19px 0; }
+      .flavor-note h3 { font-size: 20px; }
+      .flavor-quote { font-size: 19px; }
+      .bento { grid-template-columns: 1fr; gap: 14px; }
+      .span-7, .span-5, .span-12, .span-4 { grid-column: auto; }
+      .b-card { min-height: 0; padding: 26px 24px 27px; border-radius: 20px; }
+      .card-top { margin-bottom: 30px; }
+      .b-card.wide-copy h3 { font-size: 27px; }
+      .b-card p { font-size: 14px; }
+      .b-card.sage-card { min-height: 230px; }
+      .b-card.sage-card::before { font-size: 66px; bottom: -16px; right: -4px; }
+      .b-card.pure-card { display: flex; align-items: flex-start; gap: 24px; padding: 27px 24px 30px; }
+      .pure-visual { width: 88px; height: 88px; margin: 0; align-self: center; }
+      .pure-visual strong { font-size: 23px; }
+      .pure-visual small { font-size: 9px; }
+      .steps-intro { position: static; }
+      .steps-photo { aspect-ratio: 1.35 / 1; border-radius: 12px 12px 64px 12px; }
+      .steps-caption { left: 16px; right: 16px; bottom: 16px; padding: 10px 12px; gap: 8px; }
+      .steps-caption .caption-text { font-size: 12px; }
+      .step { grid-template-columns: 52px minmax(0, 1fr) 40px; gap: 13px; padding: 22px 18px; border-radius: 18px; }
+      .step-no { font-size: 40px; }
+      .step-copy h3 { font-size: 21px; }
+      .step-copy p { font-size: 13.8px; }
+      .step-icon { width: 40px; height: 40px; }
+      .step-icon svg { width: 20px; height: 20px; }
+      .moments-grid { grid-template-columns: 1fr; gap: 13px; }
+      .moment { min-height: 0; padding: 24px 22px 25px; }
+      .moment-top { margin-bottom: 20px; }
+      .moment h3 { font-size: 22px; }
+      .gift-grid { gap: 42px; }
+      .gift-visual { max-width: 330px; padding: 12px 16px 12px 0; }
+      .gift-outline { inset: 0 0 10px 28px; border-radius: 180px 180px 16px 16px; }
+      .gift-photo { border-radius: 180px 180px 16px 16px; }
+      .gift-ribbon { right: -10px; padding: 12px 7px; font-size: 11px; }
+      .occasion-list { gap: 8px; }
+      .occasion-item { padding: 10px 12px; font-size: 14px; }
+      .gift-quote { margin-bottom: 28px; }
+      .finale { padding: 80px 0 78px; }
+      .finale::before { width: 380px; height: 380px; }
+      .finale::after { width: 310px; height: 310px; }
+      .finale-title { font-size: clamp(42px, 12vw, 62px); }
+      .finale-lead { font-size: 15.5px; }
+      .finale-tags { gap: 8px; }
+      .finale-tags span { font-size: 12.5px; padding: 8px 13px; }
+      .site-footer { padding: 38px 0 28px; }
+      .footer-top { display: block; }
+      .footer-nav { justify-content: flex-start; margin-top: 25px; }
+      .footer-bottom { display: block; line-height: 1.9; }
+      .footer-bottom .footer-edit-hint { display: flex; margin-top: 6px; }
+      .edit-dock { left: 12px; right: 12px; bottom: 12px; transform: none; max-width: none; padding: 8px 8px 8px 14px; gap: 8px; justify-content: space-between; }
+      .dock-status { font-size: 11.5px; letter-spacing: 0; gap: 7px; }
+      .dock-status .dock-long { display: none; }
+      .dock-btn { min-height: 36px; padding: 7px 12px; font-size: 12px; }
+      .edit-toast { bottom: 74px; font-size: 11.5px; }
+    }
+    @media (max-width: 390px) {
+      .header-cta { display: none; }
+      .hero-meta { grid-template-columns: 1fr; border-top: 0; gap: 0; }
+      .hero-meta-item { flex-direction: row; align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+      .hero-meta-item + .hero-meta-item { padding-left: 0; border-left: 0; }
+      .hero-actions .btn { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 顶部导航 ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="冷香 · 回到首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#1D2921"/>
+          <path d="M12.2 26.4C14.4 17.6 20 12.4 28.4 10.8c-.7 8.1-4.8 14-13.4 15.8" fill="none" stroke="#E5C489" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.8 26c4-5.2 8.2-8.5 13.5-11.2M18.4 20.8l-.4-4.2M21.2 18.6l3.8.2" fill="none" stroke="#E5C489" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <strong>冷香</strong>
+          <small>LENG XIANG · COLD BREW TEA</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a href="#flavor">冷泡之味</a>
+        <a href="#details">六重讲究</a>
+        <a href="#steps">冷泡三步</a>
+        <a href="#moments">日常茶席</a>
+        <a href="#gift">以茶为礼</a>
+      </nav>
+      <a class="header-cta" href="#gift">查看茶礼 <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== 首屏：一杯冷香乌龙 ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow hero-eyebrow reveal">
+            <span class="dash" aria-hidden="true"></span>
+            <span data-edit data-eid="hero-eyebrow">冷泡专属乌龙 · 礼盒装</span>
+          </div>
+          <h1 class="hero-title reveal" id="hero-title" data-edit data-eid="hero-title" data-single data-delay="1">
+            <span class="hero-title-line">一杯冷香乌龙，</span>
+            <span class="hero-title-line hero-title-accent">静待时光回甘</span>
+          </h1>
+          <p class="hero-lead reveal" data-edit data-eid="hero-lead" data-delay="2">专为冷泡而生的乌龙茶礼盒，不用沸水、无需等待，冷水轻浸，解锁清润鲜爽的茶本味。便携独立茶包，干净省心，送礼、自饮两相宜。</p>
+          <div class="hero-actions reveal" data-delay="3">
+            <a class="btn btn-dark" href="#details">认识这盒冷香
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#steps">看冷泡方法
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="hero-meta reveal" data-delay="3">
+            <div class="hero-meta-item">
+              <span class="meta-no">01</span>
+              <span class="meta-label" data-edit data-eid="hero-meta-1">冷泡专属</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="meta-no">02</span>
+              <span class="meta-label" data-edit data-eid="hero-meta-2">独立茶包</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="meta-no">03</span>
+              <span class="meta-label" data-edit data-eid="hero-meta-3">雅致礼盒</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="2">
+          <svg class="hero-branch" viewBox="0 0 190 370" fill="none" aria-hidden="true">
+            <path d="M158 360C144 275 112 180 32 38" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M104 208C72 206 49 186 41 152c31 1 54 19 63 56Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M124 252c29-5 47-24 53-57-29 2-48 22-53 57Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M78 140C48 136 27 116 22 84c29 2 48 20 56 56Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M92 164C118 155 133 136 135 106c-26 6-41 25-43 58Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M47 76C25 67 13 48 14 24c21 6 33 23 33 52Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+
+          <figure class="hero-photo">
+            <img src="assets/product.jpg" width="1280" height="720" alt="浅豆绿色抽屉式冷泡乌龙茶礼盒，盒内摆放独立茶包，旁边是一杯琥珀色冷泡乌龙茶" fetchpriority="high" decoding="async">
+            <figcaption class="hero-photo-tag" data-edit data-eid="hero-caption">产品实拍 · 冷泡乌龙茶礼盒</figcaption>
+          </figure>
+
+          <div class="hero-seal" aria-hidden="true">
+            <small>COLD BREW</small>
+            <strong>冷香</strong>
+            <small>专属乌龙</small>
+          </div>
+          <div class="hero-side-note" data-edit data-eid="hero-side">冷水轻浸 · 清润鲜爽</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 饰带 ===== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>冷水出香 · 久泡不苦</span><span>独立茶包 · 一泡一袋</span><span>雅致礼盒 · 自饮赠礼</span><span>无额外添加 · 还原茶韵</span><span>冷水出香 · 久泡不苦</span><span>独立茶包 · 一泡一袋</span><span>雅致礼盒 · 自饮赠礼</span><span>无额外添加 · 还原茶韵</span>
+        </div>
+        <div class="ticker-group">
+          <span>冷水出香 · 久泡不苦</span><span>独立茶包 · 一泡一袋</span><span>雅致礼盒 · 自饮赠礼</span><span>无额外添加 · 还原茶韵</span><span>冷水出香 · 久泡不苦</span><span>独立茶包 · 一泡一袋</span><span>雅致礼盒 · 自饮赠礼</span><span>无额外添加 · 还原茶韵</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 01 冷泡之味 ===== -->
+    <section class="flavor section-pad" id="flavor" aria-labelledby="flavor-title">
+      <div class="container flavor-grid">
+        <div class="flavor-visual reveal">
+          <figure class="flavor-photo">
+            <img src="assets/tea-closeup.jpg" width="1373" height="1717" alt="透明玻璃杯中透亮的琥珀色冷泡乌龙茶，茶包在杯中舒展，旁边露出浅豆绿色礼盒一角" decoding="async">
+          </figure>
+          <div class="flavor-caption">
+            <span class="caption-title" data-edit data-eid="flavor-caption-title">低温慢萃 · 茶汤透亮</span>
+            <span class="caption-sub" data-edit data-eid="flavor-caption-sub">花香与蜜香，在冷水里慢慢析出</span>
+          </div>
+        </div>
+
+        <div class="flavor-copy">
+          <div class="eyebrow light reveal">
+            <span class="num">01</span><span class="dash" aria-hidden="true"></span>
+            <span data-edit data-eid="flavor-eyebrow">冷泡之味</span>
+          </div>
+          <h2 class="section-title reveal" id="flavor-title" data-edit data-eid="flavor-title" data-single data-delay="1">冷水轻浸，<br>让花香与蜜香慢慢醒来</h2>
+          <p class="flavor-lead reveal" data-edit data-eid="flavor-lead" data-delay="2">选用适合冷泡的乌龙原料，低温慢萃不苦涩，析出清甜花香、蜜香。茶汤透亮柔和，避开高温带来的熟闷感，入口顺滑鲜醇。</p>
+
+          <div class="flavor-notes reveal" data-delay="2">
+            <div class="flavor-note">
+              <span class="note-index">01</span>
+              <div>
+                <h3 data-edit data-eid="note-1-title">清甜花香</h3>
+                <p data-edit data-eid="note-1-desc">低温慢萃，花香轻盈舒展，不被高温闷熟。</p>
+              </div>
+            </div>
+            <div class="flavor-note">
+              <span class="note-index">02</span>
+              <div>
+                <h3 data-edit data-eid="note-2-title">温润蜜香</h3>
+                <p data-edit data-eid="note-2-desc">蜜香清晰，茶汤入口顺滑鲜醇。</p>
+              </div>
+            </div>
+            <div class="flavor-note">
+              <span class="note-index">03</span>
+              <div>
+                <h3 data-edit data-eid="note-3-title">透亮茶汤</h3>
+                <p data-edit data-eid="note-3-desc">茶汤透亮柔和，清润鲜爽，还原茶本味。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flavor-quote reveal" data-delay="3">
+            <span data-edit data-eid="flavor-quote">不用沸水，也能喝到乌龙的好风味。</span>
+          </div>
+          <div class="swatch-row reveal" data-delay="3" aria-hidden="true">
+            <span class="swatch s1"></span><span class="swatch s2"></span><span class="swatch s3"></span><span class="swatch s4"></span>
+            <span class="swatch-label">清浅 · 蜜金 · 琥珀 · 醇褐</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 六重讲究 ===== -->
+    <section class="details section-pad" id="details" aria-labelledby="details-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">
+              <span class="num">02</span><span class="dash" aria-hidden="true"></span>
+              <span data-edit data-eid="details-eyebrow">一盒好茶的六个细节</span>
+            </div>
+            <h2 class="section-title" id="details-title" data-edit data-eid="details-title" data-single>一盒好茶，<br>六重讲究</h2>
+          </div>
+          <p class="section-lead" data-edit data-eid="details-lead">从茶叶本身到独立分装，再到礼盒质感，每一处都为「轻松喝好一杯茶」而想。</p>
+        </div>
+
+        <div class="bento">
+          <article class="b-card wide-copy span-7 reveal">
+            <div class="card-top">
+              <span class="card-num">01</span>
+              <span class="card-en">Cold-brew craft</span>
+            </div>
+            <h3 data-edit data-eid="card-1-title">适配冷泡工艺，风味更出彩</h3>
+            <p data-edit data-eid="card-1-desc">选用适合冷泡的乌龙原料，低温慢萃不苦涩，析出清甜花香、蜜香，避开高温带来的熟闷感，入口顺滑鲜醇。</p>
+            <div class="card-tags">
+              <span data-edit data-eid="card-1-chip-1">清甜花香</span>
+              <span data-edit data-eid="card-1-chip-2">温润蜜香</span>
+              <span data-edit data-eid="card-1-chip-3">顺滑鲜醇</span>
+            </div>
+          </article>
+
+          <article class="b-card sage-card span-5 reveal" data-delay="1">
+            <div class="card-top">
+              <span class="card-num">02</span>
+              <span class="card-en">Single sachet</span>
+            </div>
+            <h3 data-edit data-eid="card-2-title">独立分装，<br>干净便捷</h3>
+            <p data-edit data-eid="card-2-desc">单袋独立茶包，定量分装，防潮锁香；一泡一袋，携带无负担，冲泡简单，不易撒漏。</p>
+          </article>
+
+          <article class="b-card plain-card span-4 reveal">
+            <div class="card-top">
+              <span class="card-num">03</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 8.5h16v10.2H4zM3 5.8h18v2.7H3zM12 5.8v12.9M9.2 11.2c-1.6-1.7-3-1.1-3 .2 0 1.3 1.5 1.6 3 1.6M14.8 11.2c1.6-1.7 3-1.1 3 .2 0 1.3-1.5 1.6-3 1.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <h3 data-edit data-eid="card-3-title">礼盒质感，体面赠礼</h3>
+            <p data-edit data-eid="card-3-desc">简约高级新包装，配色雅致大气，礼盒结构规整，自带茶礼氛围感，适合日常送礼、节日馈赠。</p>
+            <div class="card-bottom-line" aria-hidden="true">TEA GIFT</div>
+          </article>
+
+          <article class="b-card warm-card span-4 reveal" data-delay="1">
+            <div class="card-top">
+              <span class="card-num">04</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M8 3.5h8M9 3.5v4.2l-3.7 8.2a3.6 3.6 0 0 0 3.3 5.1h6.8a3.6 3.6 0 0 0 3.3-5.1L15 7.7V3.5M7.3 14.5h9.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <h3 data-edit data-eid="card-4-title">低门槛饮茶，新手友好</h3>
+            <p data-edit data-eid="card-4-desc">无需掌握泡茶技巧，矿泉水／常温纯净水即可冲泡，容错率高，不容易泡浓发苦。</p>
+            <div class="card-bottom-line" aria-hidden="true">EASY TO BREW</div>
+          </article>
+
+          <article class="b-card plain-card span-4 reveal" data-delay="2">
+            <div class="card-top">
+              <span class="card-num">05</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 9.2c1.6-2 3.1-2 4.7 0s3.1 2 4.7 0 3.1-2 4.7 0 1.7 2 2.9 1.1M4 14.2c1.6-2 3.1-2 4.7 0s3.1 2 4.7 0 3.1-2 4.7 0 1.7 2 2.9 1.1M5 19c1.3-1.5 2.5-1.5 3.8 0s2.5 1.5 3.8 0 2.5-1.5 3.8 0 2.1 1.4 3.1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <h3 data-edit data-eid="card-5-title">耐泡稳定，口感均衡</h3>
+            <p data-edit data-eid="card-5-desc">冷泡状态下可多次续水，香气持久，滋味稳定，久泡也不容易酸涩。</p>
+            <div class="card-bottom-line" aria-hidden="true">STEADY &amp; SMOOTH</div>
+          </article>
+
+          <article class="b-card pure-card span-12 reveal">
+            <div>
+              <div class="card-top">
+                <span class="card-num">06</span>
+                <span class="card-en">Nothing added</span>
+              </div>
+              <h3 data-edit data-eid="card-6-title">无额外添加</h3>
+              <p data-edit data-eid="card-6-desc">纯乌龙茶叶，不添加香精、糖料，还原天然茶韵。</p>
+            </div>
+            <div class="pure-visual" aria-hidden="true">
+              <strong>本味</strong>
+              <small data-edit data-eid="card-6-seal">纯乌龙茶叶</small>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 冷泡三步 ===== -->
+    <section class="steps section-pad" id="steps" aria-labelledby="steps-title">
+      <div class="container steps-grid">
+        <div class="steps-intro reveal">
+          <div class="eyebrow">
+            <span class="num">03</span><span class="dash" aria-hidden="true"></span>
+            <span data-edit data-eid="steps-eyebrow">冷泡三步</span>
+          </div>
+          <h2 class="section-title" id="steps-title" data-edit data-eid="steps-title" data-single>把喝茶这件事，<br>交给时间就好</h2>
+          <p class="section-lead" data-edit data-eid="steps-lead">无需茶具与沸水，一只瓶子、一袋茶，剩下的交给冷水与时间。</p>
+          <figure class="steps-photo">
+            <img src="assets/morning-scene.jpg" width="1350" height="900" alt="清晨窗边木桌上，浅豆绿色礼盒旁放着一瓶冷泡乌龙茶、一杯茶汤和一本摊开的书" decoding="async">
+            <figcaption class="steps-caption">
+              <span class="badge">冷藏冷萃</span>
+              <span class="caption-text" data-edit data-eid="steps-caption">提前一晚放冰箱冷萃，晨起即饮。</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="steps-list">
+          <article class="step reveal">
+            <div class="step-no">01</div>
+            <div class="step-copy">
+              <h3 data-edit data-eid="step-1-title">放入一袋茶</h3>
+              <p data-edit data-eid="step-1-desc">取一袋独立茶包，放入矿泉水瓶或随行杯。</p>
+            </div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none"><path d="M10 3.5h8M11 3.5v4.2l-4 9.1a3.6 3.6 0 0 0 3.3 5.1h7.4a3.6 3.6 0 0 0 3.3-5.1l-4-9.1V3.5M7.8 15h12.4M14 18.2c1.6.2 2.7 1.1 3.2 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </article>
+
+          <article class="step reveal" data-delay="1">
+            <div class="step-no">02</div>
+            <div class="step-copy">
+              <h3 data-edit data-eid="step-2-title">注入冷水</h3>
+              <p data-edit data-eid="step-2-desc">倒入矿泉水或常温纯净水，轻轻浸润茶包。</p>
+            </div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none"><path d="M14 4.2c3.8 5 6.1 8.5 6.1 11.6a6.1 6.1 0 0 1-12.2 0c0-3.1 2.3-6.6 6.1-11.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.8 16.4c.1 1.5 1.1 2.6 2.6 2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </article>
+
+          <article class="step reveal" data-delay="2">
+            <div class="step-no">03</div>
+            <div class="step-copy">
+              <h3 data-edit data-eid="step-3-title">静待冷萃</h3>
+              <p data-edit data-eid="step-3-desc">室温慢慢冷泡，或放入冰箱冷藏过夜，待茶汤透亮即可饮用。</p>
+            </div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="9.2" stroke="currentColor" stroke-width="1.5"/><path d="M14 8.8v5.7l3.6 2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </article>
+
+          <div class="steps-tip reveal" data-delay="2">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5a6.2 6.2 0 0 0-3.9 11c.6.5 1 1.2 1 2v.7h5.8v-.7c0-.8.4-1.5 1-2A6.2 6.2 0 0 0 12 3.5ZM9.5 20h5M10.4 17.2h3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-edit data-eid="steps-tip">小提示：提前一晚放入冰箱冷萃，第二天晨起就能喝到一杯清润冷香；也可用矿泉水瓶随泡随走。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 日常茶席 ===== -->
+    <section class="moments section-pad" id="moments" aria-labelledby="moments-title">
+      <div class="container">
+        <div class="moments-head reveal">
+          <div>
+            <div class="eyebrow">
+              <span class="num">04</span><span class="dash" aria-hidden="true"></span>
+              <span data-edit data-eid="moments-eyebrow">日常茶席</span>
+            </div>
+            <h2 class="section-title" id="moments-title" data-edit data-eid="moments-title" data-single>从通勤到团聚，<br>随时开一杯冷香</h2>
+          </div>
+          <p class="section-lead" data-edit data-eid="moments-lead">不必等水烧开，也不用摆开一整套茶具。冷泡乌龙，把喝茶放回日常里。</p>
+        </div>
+
+        <div class="moments-grid">
+          <article class="moment reveal">
+            <div class="moment-top">
+              <div class="moment-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none"><path d="M11 4h5.2M12 4v3.8l-2.2 4.7M16.2 4v3.8l2.2 4.7M9.2 12.5h8.8v7.7a3 3 0 0 1-3 3h-2.8a3 3 0 0 1-3-3v-7.7ZM18 14.5h1.8a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H18M11.8 17.2c.8.5 1.1 1.2 1.1 2.1" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="moment-no">01</span>
+            </div>
+            <h3 data-edit data-eid="moment-1-title">通勤路上</h3>
+            <p data-edit data-eid="moment-1-desc">矿泉水瓶丢入茶包，路上慢慢冷泡，到公司刚好一杯好茶。</p>
+          </article>
+
+          <article class="moment reveal" data-delay="1">
+            <div class="moment-top">
+              <div class="moment-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none"><rect x="5" y="6" width="18" height="15" rx="2.4" stroke="currentColor" stroke-width="1.45"/><path d="M9.5 6V4.5h9V6M9.5 20.5V23h9v-2.5M9 11.5h10M10.5 15.2h3.2M17 15.2h1.2" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="moment-no">02</span>
+            </div>
+            <h3 data-edit data-eid="moment-2-title">办公室下午茶</h3>
+            <p data-edit data-eid="moment-2-desc">替代甜饮料，清爽解腻，低负担，不影响下午工作状态。</p>
+          </article>
+
+          <article class="moment reveal" data-delay="2">
+            <div class="moment-top">
+              <div class="moment-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none"><path d="m3.8 21.5 6.8-9.2 4.1 4.5 3.3-4.2 6.2 8.9H3.8ZM18.5 7.2a1.8 1.8 0 1 0 0 .1M8 7.5h3M19.5 17.2l1.8-4 1.8 4M23.1 17.2h-3.6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="5.8" r="1.5" stroke="currentColor" stroke-width="1.45"/></svg>
+              </div>
+              <span class="moment-no">03</span>
+            </div>
+            <h3 data-edit data-eid="moment-3-title">户外出行</h3>
+            <p data-edit data-eid="moment-3-desc">野餐、露营、骑行、自驾游，冷水随手泡，免去带茶具、热水的麻烦。</p>
+          </article>
+
+          <article class="moment reveal">
+            <div class="moment-top">
+              <div class="moment-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none"><path d="M4.5 10.2c2.4-1.6 4.2-1.6 6.3 0s4 1.6 6.4 0 4-1.6 6.3 0M4.5 22.8V9.5a1.8 1.8 0 0 1 1.8-1.8h13.4a1.8 1.8 0 0 1 1.8 1.8v13.3M8.2 14.5h3M8.2 18h3M16.8 15.5c0-1.7 4-1.7 4 0s-4 1.7-4 0ZM16.8 15.5v5.2c0 1 .8 1.7 2 1.9" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="moment-no">04</span>
+            </div>
+            <h3 data-edit data-eid="moment-4-title">居家休闲</h3>
+            <p data-edit data-eid="moment-4-desc">追剧、看书、居家放松，提前一晚放冰箱冷萃，晨起即饮。</p>
+          </article>
+
+          <article class="moment reveal" data-delay="1">
+            <div class="moment-top">
+              <div class="moment-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none"><path d="M4.5 13h19a9.5 9.5 0 0 1-19 0ZM7.2 13v6.8M20.8 13v6.8M11 8.2c-.8-1.2-.3-2 .4-2.8M14.4 8.2c-.8-1.2-.3-2 .4-2.8M17.8 8.2c-.8-1.2-.3-2 .4-2.8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="moment-no">05</span>
+            </div>
+            <h3 data-edit data-eid="moment-5-title">聚餐解腻</h3>
+            <p data-edit data-eid="moment-5-desc">火锅、烧烤、重油大餐之后，冷泡乌龙清爽解腻。</p>
+          </article>
+
+          <article class="moment reveal" data-delay="2">
+            <div class="moment-top">
+              <div class="moment-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none"><path d="M4.5 11.2h19v11.2a1.6 1.6 0 0 1-1.6 1.6H6.1a1.6 1.6 0 0 1-1.6-1.6V11.2ZM3.5 8h21v3.2h-21zM14 8v16M11.2 13.8c-1.7-1.8-3.2-1.2-3.2.1 0 1.4 1.6 1.8 3.2 1.8M16.8 13.8c1.7-1.8 3.2-1.2 3.2.1 0 1.4-1.6 1.8-3.2 1.8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="moment-no">06</span>
+            </div>
+            <h3 data-edit data-eid="moment-6-title">送礼场景</h3>
+            <p data-edit data-eid="moment-6-desc">客户拜访、亲友伴手礼、节日茶礼、生日心意礼，适配爱喝茶、喜欢轻养生的人群。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 以茶为礼 ===== -->
+    <section class="gift section-pad" id="gift" aria-labelledby="gift-title">
+      <div class="container gift-grid">
+        <div class="gift-visual reveal">
+          <div class="gift-outline" aria-hidden="true"></div>
+          <figure class="gift-photo">
+            <img src="assets/gift-still.jpg" width="1373" height="1717" alt="浅豆绿色冷泡乌龙茶礼盒合上摆放，盒盖有茶叶压纹，旁边是素雅牛皮纸手提袋与一枝新鲜茶叶" decoding="async">
+          </figure>
+          <div class="gift-ribbon" aria-hidden="true">茶礼 · TEA GIFT</div>
+        </div>
+
+        <div class="gift-copy">
+          <div class="eyebrow light reveal">
+            <span class="num">05</span><span class="dash" aria-hidden="true"></span>
+            <span data-edit data-eid="gift-eyebrow">以茶为礼</span>
+          </div>
+          <h2 class="section-title reveal" id="gift-title" data-edit data-eid="gift-title" data-single data-delay="1">雅致礼盒，<br>把心意装得从容</h2>
+          <p class="gift-lead reveal" data-edit data-eid="gift-lead" data-delay="2">简约高级的新包装，配色雅致大气，礼盒结构规整，自带茶礼氛围感，适合日常送礼、节日馈赠。</p>
+
+          <div class="occasion-list reveal" data-delay="2">
+            <span class="occasion-item" data-edit data-eid="occasion-1">客户拜访</span>
+            <span class="occasion-item" data-edit data-eid="occasion-2">亲友伴手</span>
+            <span class="occasion-item" data-edit data-eid="occasion-3">节日茶礼</span>
+            <span class="occasion-item" data-edit data-eid="occasion-4">生日心意</span>
+          </div>
+
+          <blockquote class="gift-quote reveal" data-delay="3">
+            <span data-edit data-eid="gift-quote">自饮悦己，送礼得体。</span>
+          </blockquote>
+
+          <div class="reveal" data-delay="3">
+            <a class="btn btn-light" href="#top">回到这杯冷香
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16V3M4.5 8.5 10 3l5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 收尾短句 ===== -->
+    <section class="finale" aria-labelledby="finale-title">
+      <div class="container finale-inner reveal">
+        <div class="finale-kicker">
+          <span data-edit data-eid="finale-kicker">冷香 · 冷泡乌龙茶礼盒</span>
+        </div>
+        <h2 class="finale-title" id="finale-title" data-edit data-eid="finale-title" data-single>
+          冷水出香，
+          <span>久泡不苦</span>
+        </h2>
+        <p class="finale-lead" data-edit data-eid="finale-lead">一袋独立茶包，一盒雅致茶礼。不用沸水、无需复杂茶具，随时随地，喝一口清润鲜爽的茶本味。</p>
+        <div class="finale-tags">
+          <span data-edit data-eid="finale-tag-1">冷泡专属乌龙｜冷水出香，久泡不苦</span>
+          <span data-edit data-eid="finale-tag-2">独立茶包｜随时随地喝好茶</span>
+          <span data-edit data-eid="finale-tag-3">雅致礼盒｜自饮悦己，送礼得体</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand footer-brand" href="#top" aria-label="冷香 · 回到首页">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="19" fill="#26362B"/>
+              <path d="M12.2 26.4C14.4 17.6 20 12.4 28.4 10.8c-.7 8.1-4.8 14-13.4 15.8" fill="none" stroke="#E5C489" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12.8 26c4-5.2 8.2-8.5 13.5-11.2M18.4 20.8l-.4-4.2M21.2 18.6l3.8.2" fill="none" stroke="#E5C489" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="brand-text">
+              <strong>冷香</strong>
+              <small>LENG XIANG · COLD BREW TEA</small>
+            </span>
+          </a>
+          <p class="footer-desc" data-edit data-eid="footer-desc">专为冷泡而生的乌龙茶礼盒。冷水轻浸，清润鲜爽；独立茶包，干净省心。</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="#flavor">冷泡之味</a>
+          <a href="#details">六重讲究</a>
+          <a href="#steps">冷泡三步</a>
+          <a href="#moments">日常茶席</a>
+          <a href="#gift">以茶为礼</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span data-edit data-eid="footer-copy">© 2026 冷香 · 冷泡乌龙茶礼盒　|　好茶不必复杂，冷水也能出香。</span>
+        <span class="footer-edit-hint">页面文字支持点击修改，修改自动保存在本机</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== 文字编辑工具条 ===== -->
+  <div class="edit-dock" role="region" aria-label="文字编辑工具">
+    <div class="dock-status" aria-live="polite">
+      <span class="dock-dot" aria-hidden="true"></span>
+      <span id="dockStatus">编辑中 · 点击文字直接修改</span>
+      <span class="dock-long" id="dockStatusExtra" style="opacity:.58">· 自动保存</span>
+    </div>
+    <div class="dock-actions">
+      <button class="dock-btn ghost" id="resetBtn" type="button">还原原文</button>
+      <button class="dock-btn primary" id="toggleBtn" type="button">完成编辑</button>
+    </div>
+  </div>
+  <div class="edit-toast" id="editToast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ===== 文字编辑：点击即可修改，自动保存在本机 ===== */
+    (function () {
+      var STORAGE_KEY = 'lengxiang_coldbrew_copy_v1';
+      var fields = Array.prototype.slice.call(document.querySelectorAll('[data-edit]'));
+      var toggleBtn = document.getElementById('toggleBtn');
+      var resetBtn = document.getElementById('resetBtn');
+      var dockStatus = document.getElementById('dockStatus');
+      var dockStatusExtra = document.getElementById('dockStatusExtra');
+      var toastEl = document.getElementById('editToast');
+      var isEditing = true;
+      var saveTimer = null;
+      var toastTimer = null;
+      var statusTimer = null;
+      var resetConfirmTimer = null;
+      var resetArmed = false;
+
+      var original = {};
+      fields.forEach(function (el, index) {
+        var id = el.getAttribute('data-eid') || ('field-' + index);
+        el.setAttribute('data-eid', id);
+        original[id] = el.innerHTML;
+      });
+
+      function readStore() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          return (parsed && typeof parsed === 'object' && parsed.fields) ? parsed.fields : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function writeStore() {
+        var data = {};
+        fields.forEach(function (el) {
+          var id = el.getAttribute('data-eid');
+          if (el.innerHTML !== original[id]) data[id] = el.innerHTML;
+        });
+        try {
+          if (Object.keys(data).length === 0) {
+            window.localStorage.removeItem(STORAGE_KEY);
+          } else {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ fields: data, updatedAt: Date.now() }));
+          }
+        } catch (err) { /* 本地文件或隐私模式下可能不可用，页面内修改仍然有效 */ }
+        return data;
+      }
+
+      function applyStore(store, restoreMissing) {
+        fields.forEach(function (el) {
+          var id = el.getAttribute('data-eid');
+          if (store && Object.prototype.hasOwnProperty.call(store, id) && typeof store[id] === 'string') {
+            el.innerHTML = store[id];
+          } else if (restoreMissing && document.activeElement !== el) {
+            el.innerHTML = original[id];
+          }
+        });
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+      }
+
+      function setStatus(mainText, extraText) {
+        dockStatus.textContent = mainText;
+        dockStatusExtra.textContent = extraText || '';
+      }
+
+      function scheduleSave() {
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(function () {
+          var data = writeStore();
+          var count = Object.keys(data).length;
+          setStatus(isEditing ? '已自动保存' : '预览模式', count > 0 ? ('· 已修改 ' + count + ' 处') : '· 点击编辑继续修改');
+          showToast('已自动保存到本机');
+        }, 320);
+      }
+
+      function setEditing(on) {
+        isEditing = !!on;
+        document.body.classList.toggle('view-mode', !isEditing);
+        fields.forEach(function (el) {
+          el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+          el.setAttribute('spellcheck', 'false');
+          if ('plaintext-only' in el) {
+            // 保留 HTML 结构以维持强调色与换行；粘贴内容会单独转为纯文本
+          }
+        });
+        toggleBtn.textContent = isEditing ? '完成编辑' : '编辑文字';
+        var data = writeStore();
+        var count = Object.keys(data).length;
+        if (isEditing) {
+          setStatus('编辑中 · 点击文字直接修改', count > 0 ? ('· 已修改 ' + count + ' 处') : '· 自动保存');
+        } else {
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          setStatus('预览模式', count > 0 ? ('· 已修改 ' + count + ' 处') : '· 点击「编辑文字」继续修改');
+        }
+      }
+
+      function insertPlainText(text) {
+        var selection = window.getSelection();
+        if (!selection || !selection.rangeCount) return;
+        var range = selection.getRangeAt(0);
+        range.deleteContents();
+        var lines = String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+        var fragment = document.createDocumentFragment();
+        lines.forEach(function (line, index) {
+          if (index > 0) fragment.appendChild(document.createElement('br'));
+          fragment.appendChild(document.createTextNode(line));
+        });
+        var lastNode = fragment.lastChild;
+        range.insertNode(fragment);
+        if (lastNode) {
+          range.setStartAfter(lastNode);
+          range.collapse(true);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        scheduleSave();
+      }
+
+      fields.forEach(function (el) {
+        el.addEventListener('focus', function () {
+          if (!isEditing) return;
+          setStatus('正在修改', '· 内容自动保存');
+        });
+
+        el.addEventListener('input', function () {
+          scheduleSave();
+        });
+
+        el.addEventListener('blur', function () {
+          if (!isEditing) return;
+          window.clearTimeout(saveTimer);
+          var data = writeStore();
+          var count = Object.keys(data).length;
+          setStatus('编辑中 · 点击文字直接修改', count > 0 ? ('· 已修改 ' + count + ' 处') : '· 自动保存');
+        });
+
+        el.addEventListener('keydown', function (event) {
+          if (!isEditing) return;
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            el.blur();
+          } else if (event.key === 'Escape') {
+            event.preventDefault();
+            el.blur();
+          }
+        });
+
+        el.addEventListener('paste', function (event) {
+          if (!isEditing) return;
+          event.preventDefault();
+          var text = '';
+          if (event.clipboardData && event.clipboardData.getData) {
+            text = event.clipboardData.getData('text/plain') || '';
+          }
+          if (text) insertPlainText(text);
+        });
+
+        el.addEventListener('drop', function (event) {
+          if (!isEditing) return;
+          event.preventDefault();
+          var text = event.dataTransfer ? event.dataTransfer.getData('text/plain') : '';
+          if (text) insertPlainText(text);
+        });
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        setEditing(!isEditing);
+      });
+
+      function disarmReset() {
+        resetArmed = false;
+        resetBtn.classList.remove('confirm');
+        resetBtn.textContent = '还原原文';
+        window.clearTimeout(resetConfirmTimer);
+      }
+
+      resetBtn.addEventListener('click', function () {
+        if (!resetArmed) {
+          resetArmed = true;
+          resetBtn.classList.add('confirm');
+          resetBtn.textContent = '再点一次确认';
+          window.clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = window.setTimeout(disarmReset, 3600);
+          return;
+        }
+        disarmReset();
+        fields.forEach(function (el) {
+          var id = el.getAttribute('data-eid');
+          el.innerHTML = original[id];
+        });
+        try { window.localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        setEditing(isEditing);
+        showToast('已还原为原始文案');
+      });
+
+      // 多个窗口/标签页同时打开时，自动同步另一窗口的修改
+      window.addEventListener('storage', function (event) {
+        if (event.key !== STORAGE_KEY) return;
+        var active = document.activeElement;
+        if (active && active.hasAttribute && active.hasAttribute('data-edit')) return;
+        var store = null;
+        if (event.newValue) {
+          try {
+            var parsed = JSON.parse(event.newValue);
+            store = (parsed && parsed.fields) ? parsed.fields : null;
+          } catch (err) { store = null; }
+        }
+        applyStore(store, true);
+        var count = store ? Object.keys(store).length : 0;
+        if (isEditing) {
+          setStatus('已同步其他窗口的修改', count > 0 ? ('· 已修改 ' + count + ' 处') : '· 自动保存');
+        } else {
+          setStatus('预览模式', count > 0 ? ('· 已同步 ' + count + ' 处修改') : '· 点击「编辑文字」继续修改');
+        }
+        showToast('已同步其他窗口的修改');
+      });
+
+      // 初始化：载入本机保存的修改，并默认开启编辑
+      applyStore(readStore(), true);
+      setEditing(true);
+    })();
+  </script>
+</body>
+</html>
